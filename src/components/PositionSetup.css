@@ -1,0 +1,36 @@
+.ps-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.ps-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.ps-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.ps-field label {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.ps-field input,
+.ps-field select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.ps-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}

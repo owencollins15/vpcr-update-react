@@ -2,6 +2,8 @@ import { useState } from "react";
 import { CustomButton } from "./CustomButton";
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import "./UserCreation.css";
+import MultiSelectDropdown from "./MultiSelectDropDown";
+import { getResponsibilities, getSupervisors, getPosition } from "./Data";
 
 function UserCreation() {
   const [formData, setFormData] = useState({
@@ -11,6 +13,7 @@ function UserCreation() {
     password: "",
     confirmPassword: "",
     supervisor: "",
+    position: "",
     responsibilities: [],
   });
   //handles text and dropdown inputs
@@ -70,31 +73,36 @@ function UserCreation() {
             onChange={handleChange}
           />
         </div>
-
         <div className="uc-field">
-          <label>Supervisor</label>
-          <input
-            name="supervisor"
-            value={formData.supervisor}
-            onChange={handleChange}
+          <MultiSelectDropdown
+            label="Supervisors"
+            options={getSupervisors().map((s) => s.name)}
+            selected={formData.supervisor}
+            onChange={(val) =>
+              setFormData((prev) => ({ ...prev, supervisor: val }))
+            }
           />
         </div>
 
         <div className="uc-field">
-          <label>Position</label>
-          <input
-            name="position"
-            value={formData.responsibilities}
-            onChange={handleChange}
+          <MultiSelectDropdown
+            label="Position"
+            options={getPosition().map((p) => p.name)}
+            selected={formData.position}
+            onChange={(val) =>
+              setFormData((prev) => ({ ...prev, position: val }))
+            }
           />
         </div>
 
         <div className="uc-field">
-          <label>Responsibilities</label>
-          <input
-            name="responsibilities"
-            value={formData.responsibilities}
-            onChange={handleChange}
+          <MultiSelectDropdown
+            label="Responsibilities"
+            options={getResponsibilities().map((r) => r.name)}
+            selected={formData.responsibilities}
+            onChange={(val) =>
+              setFormData((prev) => ({ ...prev, responsibilities: val }))
+            }
           />
         </div>
       </div>

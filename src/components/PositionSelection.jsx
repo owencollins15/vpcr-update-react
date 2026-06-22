@@ -1,13 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import { CustomButton } from "./CustomButton";
-
-export const position = [
-  { id: 1, name: "position 1" },
-  { id: 2, name: "position 2" },
-  { id: 3, name: "position 3" },
-  { id: 4, name: "position 4" },
-];
+import { getPosition } from "./Data";
 
 function PositionList() {
   const navigate = useNavigate();
@@ -18,7 +12,7 @@ function PositionList() {
       </h1>
       <CustomButton label="back" handleClick={() => navigate("/")} />
       <p>Click edit to edit positions</p>
-      {position.map((pos) => (
+      {getPosition().map((pos) => (
         <div
           key={pos.id}
           style={{
@@ -32,7 +26,10 @@ function PositionList() {
           }}
         >
           <span>{pos.name}</span>
-          <CustomButton label="edit" handleClick={() => pos.name} />
+          <CustomButton
+            label="edit"
+            handleClick={() => navigate(`/position/${pos.id}/setup`)}
+          />
         </div>
       ))}
     </div>
