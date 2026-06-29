@@ -1,0 +1,20 @@
+.ps-list-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.ps-list-title {
+  border-bottom: 2px solid black;
+  padding-bottom: 10px;
+}
+
+.ps-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}

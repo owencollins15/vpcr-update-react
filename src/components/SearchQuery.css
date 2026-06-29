@@ -1,0 +1,30 @@
+.search-query {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.search-query input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.search-query .result-item {
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-top: 4px;
+  cursor: pointer;
+  background: white;
+  text-align: left;
+  color: blue;
+  text-decoration: underline;
+}
+
+.search-query .result-item:hover {
+  background: #f0f0f0;
+}

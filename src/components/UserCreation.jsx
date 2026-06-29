@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { CustomButton } from "./CustomButton";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./UserCreation.css";
 import MultiSelectDropdown from "./MultiSelectDropDown";
 import { getResponsibilities, getSupervisors, getPosition } from "./Data";
+import SearchQuery from "./SearchQuery";
 
 function UserCreation() {
   const [formData, setFormData] = useState({
@@ -16,12 +17,34 @@ function UserCreation() {
     position: "",
     responsibilities: [],
   });
+
+  const navigate = useNavigate(); //allow navigation from useNavigate
+  const [users, setUsers] = useState(() =>
+    JSON.parse(localStorage.getItem("users") || "[]"),
+  );
+
   //handles text and dropdown inputs
   const handleChange = (chnge) => {
     const { name, value } = chnge.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  const navigate = useNavigate(); //allow navigation from useNavigate
+
+  const handleCreate = () => {
+    const updated = [...users, formData];
+    setUsers(updated);
+    localStorage.setItem("users", JSON.stringify(updated));
+    setFormData({
+      firstName: "",
+      lastName: "",
+      username: "",
+      password: "",
+      confirmPassword: "",
+      supervisor: "",
+      position: "",
+      responsibilities: [],
+    });
+  };
+
   return (
     <div className="uc-container">
       <h1 className="uc-title">Create User</h1>
@@ -75,12 +98,13 @@ function UserCreation() {
         </div>
         <div className="uc-field">
           <MultiSelectDropdown
-            label="Supervisors"
+            label="Supervisor"
             options={getSupervisors().map((s) => s.name)}
             selected={formData.supervisor}
             onChange={(val) =>
               setFormData((prev) => ({ ...prev, supervisor: val }))
             }
+            single
           />
         </div>
 
@@ -92,6 +116,7 @@ function UserCreation() {
             onChange={(val) =>
               setFormData((prev) => ({ ...prev, position: val }))
             }
+            single
           />
         </div>
 
@@ -107,8 +132,20 @@ function UserCreation() {
         </div>
       </div>
       <div className="uc-actions">
-        <CustomButton label="Create User" handleClick={() => {}} />
+        <CustomButton label="Create User" handleClick={handleCreate} />
         <CustomButton label="Cancel" handleClick={() => {}} />
+      </div>
+
+      <div className="uc-search">
+        {/*Searchable Query to search created users */}
+        <h2>Search Users</h2>
+        <SearchQuery
+          items={users}
+          fields={["firstName", "lastName", "username"]}
+          placehold="Search by name or username "
+          renderItem={(u) => `${(u.firstName, u.lastName, u.username)}`}
+          onSelect={(user) => setFormData(user)}
+        />
       </div>
     </div>
   );

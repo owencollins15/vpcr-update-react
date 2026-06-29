@@ -18,6 +18,7 @@ const position = [
   { id: 3, name: "position 3" },
   { id: 4, name: "position 4" },
 ];
+
 const division = [
   { id: 1, name: "div 1" },
   { id: 2, name: "div 2" },

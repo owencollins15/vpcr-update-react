@@ -7,14 +7,16 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react(), visualizer({ open: true })],
   build: {
-    minify: false,
+    cssCodeSplit: true,
+    minify: true,
     rollupOptions: {
       output: {
         chunkFileNames: "assets/[name].js",
         entryFileNames: "assets/[name].js",
         assetFileNames: "assets/[name].[ext]",
         manualChunks(id) {
-          if (id.includes("node_modules")) {
+          if (id.includes("node_modules")) return "react-vendor";
+          {
             if (
               id.includes("react") ||
               id.includes("react-dom") ||
@@ -22,8 +24,13 @@ export default defineConfig({
             )
               return "react-vendor";
           }
-          if (id.includes("component")) return "PositionSelection";
-          if (id.includes("Hope")) return "StartUpPage";
+          if (id.includes("MultiSelectDropDown")) return "MultiSelectDropDown";
+          if (id.includes("SearchQuery")) return "SearchQuery";
+          if (id.includes("CustomButton")) return "CustomButton";
+          if (id.includes("Data")) return "Data";
+          if (id.includes("PositionSelection")) return "PositionSelection";
+          if (id.includes("PositionSetup")) return "PositionSetup";
+          if (id.includes("UserCreation")) return "UserCreation";
         },
       },
     },
