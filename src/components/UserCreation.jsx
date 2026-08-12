@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CustomButton } from "./CustomButton";
 import { useNavigate } from "react-router-dom";
 import "./UserCreation.css";
 import MultiSelectDropdown from "./MultiSelectDropDown";
-import { getResponsibilities, getSupervisors, getPosition } from "./Data";
 import SearchQuery from "./SearchQuery";
+import {
+  getSupervisors,
+  getPosition,
+  getResponsibilities,
+  getUsers,
+  createUser,
+} from "./Data";
 
 function UserCreation() {
   const [formData, setFormData] = useState({
@@ -18,30 +24,41 @@ function UserCreation() {
     responsibilities: [],
   });
 
-  const navigate = useNavigate(); //allow navigation from useNavigate
-  const [users, setUsers] = useState(() =>
-    JSON.parse(localStorage.getItem("users") || "[]"),
-  );
+  const navigate = useNavigate(); // allow navigation from useNavigate
 
-  //handles text and dropdown inputs
+  const [users, setUsers] = useState([]);
+  const [supervisors, setSupervisors] = useState([]);
+  const [positions, setPositions] = useState([]);
+  const [responsibilities, setResponsibilities] = useState([]);
+
+  // fetch dropdown data + existing users on mount
+  useEffect(() => {
+    getUsers().then((data) => setUsers(data));
+    getSupervisors().then((data) => setSupervisors(data));
+    getPosition().then((data) => setPositions(data));
+    getResponsibilities().then((data) => setResponsibilities(data));
+  }, []); // empty array to run once
+
+  // handles text and dropdown inputs
   const handleChange = (chnge) => {
     const { name, value } = chnge.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleCreate = () => {
-    const updated = [...users, formData];
-    setUsers(updated);
-    localStorage.setItem("users", JSON.stringify(updated));
-    setFormData({
-      firstName: "",
-      lastName: "",
-      username: "",
-      password: "",
-      confirmPassword: "",
-      supervisor: "",
-      position: "",
-      responsibilities: [],
+    createUser(formData).then((newUser) => {
+      const updated = [...users, newUser];
+      setUsers(updated);
+      setFormData({
+        firstName: "",
+        lastName: "",
+        username: "",
+        password: "",
+        confirmPassword: "",
+        supervisor: "",
+        position: "",
+        responsibilities: [],
+      });
     });
   };
 
@@ -96,10 +113,11 @@ function UserCreation() {
             onChange={handleChange}
           />
         </div>
+
         <div className="uc-field">
           <MultiSelectDropdown
             label="Supervisor"
-            options={getSupervisors().map((s) => s.name)}
+            options={supervisors.map((s) => s.supervisor_name)}
             selected={formData.supervisor}
             onChange={(val) =>
               setFormData((prev) => ({ ...prev, supervisor: val }))
@@ -111,7 +129,7 @@ function UserCreation() {
         <div className="uc-field">
           <MultiSelectDropdown
             label="Position"
-            options={getPosition().map((p) => p.name)}
+            options={positions.map((p) => p.positions_name)}
             selected={formData.position}
             onChange={(val) =>
               setFormData((prev) => ({ ...prev, position: val }))
@@ -123,7 +141,7 @@ function UserCreation() {
         <div className="uc-field">
           <MultiSelectDropdown
             label="Responsibilities"
-            options={getResponsibilities().map((r) => r.name)}
+            options={responsibilities.map((r) => r.responsibilities_name)}
             selected={formData.responsibilities}
             onChange={(val) =>
               setFormData((prev) => ({ ...prev, responsibilities: val }))
@@ -131,13 +149,14 @@ function UserCreation() {
           />
         </div>
       </div>
+
       <div className="uc-actions">
         <CustomButton label="Create User" handleClick={handleCreate} />
         <CustomButton label="Cancel" handleClick={() => {}} />
       </div>
 
       <div className="uc-search">
-        {/*Searchable Query to search created users */}
+        {/* Searchable Query to search created users */}
         <h2>Search Users</h2>
         <SearchQuery
           items={users}

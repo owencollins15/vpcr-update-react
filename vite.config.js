@@ -6,6 +6,13 @@ import react from "@vitejs/plugin-react";
 // vite.config.js
 export default defineConfig({
   plugins: [react(), visualizer({ open: true })],
+  server: {
+    host: true, // Listens on all addresses including LAN and Docker network
+    port: 5173, // Ensure this matches your desired port
+    watch: {
+      usePolling: true, // Needed for reliable hot reload inside containers
+    },
+  },
   build: {
     cssCodeSplit: true,
     minify: true,

@@ -1,54 +1,63 @@
-const supervisors = [
-  { id: 1, name: "supervisor 1" },
-  { id: 2, name: "supervisor 2" },
-  { id: 3, name: "supervisor 3" },
-  { id: 4, name: "supervisor 4" },
-];
-
-const responsibilities = [
-  { id: 1, name: "responsibility 1" },
-  { id: 2, name: "responsibility 2" },
-  { id: 3, name: "responsibility 3" },
-  { id: 4, name: "responsibility 4" },
-];
-
-const position = [
-  { id: 1, name: "position 1" },
-  { id: 2, name: "position 2" },
-  { id: 3, name: "position 3" },
-  { id: 4, name: "position 4" },
-];
-
-const division = [
-  { id: 1, name: "div 1" },
-  { id: 2, name: "div 2" },
-  { id: 3, name: "div 3" },
-  { id: 4, name: "div 4" },
-];
-
-const queues = [
-  { id: 1, name: "queue 1" },
-  { id: 2, name: "queue 2" },
-  { id: 3, name: "queue 3" },
-  { id: 4, name: "queue 4" },
-];
-
-export function getSupervisors() {
-  return supervisors;
+export async function getSupervisors() {
+  try {
+    const res = await fetch("http://localhost:4040/supervisor"); //http  GET req
+    return await res.json();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    return [];
+  }
 }
 
-export function getResponsibilities() {
-  return responsibilities;
+export async function getResponsibilities() {
+  try {
+    const res = await fetch("http://localhost:4040/responsibility");
+    return await res.json();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    return [];
+  }
 }
 
-export function getPosition() {
-  return position;
+export async function getPosition() {
+  try {
+    const res = await fetch("http://localhost:4040/position");
+    return await res.json();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    return [];
+  }
 }
 
-export function getDivision() {
-  return division;
+export async function getDivision() {
+  try {
+    const res = await fetch("http://localhost:4040/division");
+    return await res.json();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    return [];
+  }
 }
 
-export function getQueues() {
-  return queues;
+export async function getQueues() {
+  try {
+    const res = await fetch("http://localhost:4040/queues");
+    return await res.json();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    return [];
+  }
+}
+
+export async function getUsers() {
+  const res = await fetch("http://localhost:4040/user");
+  return await res.json();
+}
+
+export async function createUser(userData) {
+  const res = await fetch("http://localhost:4040/user", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userData),
+  });
+  return await res.json();
 }

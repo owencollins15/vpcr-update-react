@@ -1,0 +1,10 @@
+services:
+  vpcrupdate:
+    image: vpcrupdate
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      NODE_ENV: development
+    ports:
+      - 3030:3000

@@ -27,7 +27,7 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div>Loadingl...</div>}>
+      <Suspense fallback={<div>Loading...</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/positions" element={<PositionList />} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   getResponsibilities,
@@ -14,7 +14,22 @@ import "./PositionSetup.css";
 export default function positionSetup() {
   const { id } = useParams(); //used to grab specific id from url
   const navigate = useNavigate();
-  const position = getPosition().find((p) => p.id === Number(id));
+
+  const [position, setPosition] = useState(null);
+  const [divisions, setDivisions] = useState([]);
+  const [supervisors, setSupervisors] = useState([]);
+  const [responsibilities, setResponsibilities] = useState([]);
+  const [queues, setQueues] = useState([]);
+
+  useEffect(() => {
+    getPosition().then((data) =>
+      setPosition(data.find((p) => p.positions_id === Number(id))),
+    );
+    getDivision().then(setDivisions);
+    getSupervisors().then(setSupervisors);
+    getResponsibilities().then(setResponsibilities);
+    getQueues().then(setQueues);
+  }, [id]);
 
   const [formData, setFormData] = useState(() => {
     const saved = localStorage.getItem(`position_${id}`);
@@ -38,12 +53,12 @@ export default function positionSetup() {
   };
   return (
     <div className="ps-container">
-      <h1 className="ps-title">{position?.name}</h1>
+      <h1 className="ps-title">{position?.positions_name}</h1>
 
       <div className="ps-field">
         <MultiSelectDropdown
           label="Division"
-          options={getDivision().map((d) => d.name)}
+          options={divisions.map((d) => d.divisions_name)}
           selected={formData.division}
           onChange={(val) =>
             setFormData((prev) => ({ ...prev, division: val }))
@@ -55,7 +70,7 @@ export default function positionSetup() {
       <div className="ps-field">
         <MultiSelectDropdown
           label="Supervisor"
-          options={getSupervisors().map((s) => s.name)}
+          options={supervisors.map((s) => s.supervisor_name)}
           selected={formData.supervisor}
           onChange={(val) =>
             setFormData((prev) => ({ ...prev, supervisor: val }))
@@ -67,7 +82,7 @@ export default function positionSetup() {
       <div className="ps-field">
         <MultiSelectDropdown
           label="Responsibilities"
-          options={getResponsibilities().map((r) => r.name)}
+          options={responsibilities.map((r) => r.responsibilities_name)}
           selected={formData.responsibilities}
           onChange={(val) =>
             setFormData((prev) => ({ ...prev, responsibilities: val }))
@@ -78,7 +93,7 @@ export default function positionSetup() {
       <div className="ps-field">
         <MultiSelectDropdown
           label="Queues"
-          options={getQueues().map((q) => q.name)}
+          options={queues.map((q) => q.queues_name)}
           selected={formData.queues}
           onChange={(val) => setFormData((prev) => ({ ...prev, queues: val }))}
         />
